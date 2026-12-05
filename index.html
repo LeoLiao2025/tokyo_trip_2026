@@ -233,26 +233,24 @@ const DAYS = [
    route:['narita','nippori','shimbashi','divercity','akabane','ogawamachi','akabane'],
    alerts:[
      {t:'DiverCity 與雪具街多數店家平日 20:00 關門。'},
-     {t:'Skyliner 用 KKday 憑證，到空港第2ビル站的售票機換成實體票並選座位。', info:true}
+     {t:'Skyliner 用官網 e-ticket + 刷臉（Face Check in Go）：不用換票，刷臉後自動出票，座位由系統分配。', info:true}
    ],
    items:[
     {type:'stop', t:'12:35', mp:'narita', title:'抵達成田機場第 2 航廈', dur:'約 1h 出關',
-      notes:['出關後到地下 1 樓京成閘門旁的 Skyliner 售票機，用 KKday 憑證的 QR Code 換票','選最近一班，車上有大型行李放置區']},
+      notes:['出關後到地下 1 樓京成閘門，找有「Face Check in Go」標示的閘門刷臉','刷臉後自動開出最近一班的票，不用排隊換票']},
     {type:'move', t:'13:50', end:'14:30', legs:[['Skyliner',C.sky]], from:'空港第2ビル', to:'日暮里', dur:'約 40 分',
       tips:['第 2 航廈下機，車站是「空港第2ビル」站，就在航廈地下 1 樓',
-            '入境大廳（1 樓）出來後，正前方的手扶梯往下到地下 1 樓就是車站，南北兩側出口都一樣',
-            '背對航廈時，前面是 JR 閘門、後面是京成閘門；京成售票處（Ticket center）和 Skyliner 售票機在京成閘門旁（2024 年筆記：在全家便利商店後面）',
-            '幾班飛機同時抵達時售票機會排隊，線上票換票要預留時間',
-            'KKday 票在 Skyliner 售票機換：畫面切中文 → 選 QR Code 兌換 → 掃 KKday 憑證 → 選車次、張數、座位 → 出票（有讀者回報 KKday 票不能在快速櫃台換）',
-            '選座位：第一排或最後一排靠近行李放置區',
-            'KKday 票已含車資，換出來是 1 人 1 張（車資和座位在同一張）。進站直接插入閘門、記得取回；京成這段不用刷 Suica',
-            '萬一換出的票只有 Skyliner 券（沒有車資）：進站只刷 Suica，不要插 Skyliner 券，票留著給車掌查；到日暮里轉 JR 也是只刷 Suica 一次',
+            '入境大廳（1 樓）出來後，正前方的手扶梯往下到地下 1 樓就是車站；背對航廈時，前面是 JR 閘門、後面是京成閘門',
+            '找有「Face Check in Go」標示的閘門，由代表人（登錄臉部的人）對著閘門平板刷臉',
+            '刷臉成功後往前走，旁邊的機器會依購買人數開出紙本車票（1 人 1 張）；同行者跟著代表人一起通過閘門',
+            '車票上印有車次和座位，請坐指定座位；系統只給「最近一班」，不能自己選座位或班次',
             'Skyliner 往上野方向在「1 號月台」（成田スカイアクセス線）；3 號月台是京成本線的一般列車，不要搭錯',
-            '另有「Face Check in Go」臉部辨識可以免換票，但不能自己選座位，所以這趟用 QR 換票就好',
-            '每班 Skyliner 都停日暮里；換出的車票開票後 6 個月內有效']},
+            '車票到下車前都要收好',
+            '萬一刷臉失敗：帶著購票時的兌換號碼或兌換 QR Code，到京成售票處改用一般換票（可以選座位）']},
     {type:'move', t:'14:35', end:'14:55', legs:[['JR 山手線（外回り）',C.yamanote]], from:'日暮里', to:'新橋', dur:'約 20 分',
-      tips:['下車後跟著綠色 JR 指標走「京成線のりかえ口」，不用出站，走到 JR 月台約 1 分鐘，沒有樓梯',
-            '過閘門的順序：先插入 Skyliner 車票（機器會收走），再刷 Suica。順序反過來可能算錯車資',
+      tips:['刷臉開的票不能過自動閘門，要從「有人窗口」出站（京成官網規定）',
+            '建議走法：下車後往京成「北改札口」，把車票交給旁邊有人窗口的站務員出站 → 走到旁邊的 JR 北改札口，用 Suica 正常刷卡進站',
+            '不要走「京成線のりかえ口」的自動閘門；那裡旁邊也有有人窗口，但能不能直接幫 Suica 補 JR 進站紀錄沒有官方說明',
             '搭山手線「上野・東京方面」（外回り）直達新橋，不用轉車',
             '不要搭京濱東北線：白天（約 10:30–15:30）它是快速運轉，日暮里和新橋都不停']},
     {type:'move', t:'15:00', end:'15:20', legs:[['百合海鷗號',C.yuri]], from:'新橋', to:'台場', dur:'約 20 分（含步行）',
@@ -372,12 +370,12 @@ const TODOS = [
   {id:'yakiniku', when:'這幾天', hot:true, what:'燒肉訂位：12/30 19:15、2 位', sub:'炭火燒肉 一丁目，050-5487-1771'},
   {id:'bc', when:'12/31 前', what:'決定 B、C 用 ecbo 或車站置物櫃', sub:'用 ecbo 的話：ビッグエコー赤羽駅前本店，12/31 09:00 → 15:30，行李箱 2 件'},
   {id:'mori', when:'出發前', what:'確認越後湯澤站 → Mori．森 Nakazato', sub:'交通方式、最晚 check-in、除夕晚餐'},
-  {id:'skyliner', when:'出發前', what:'在 KKday 買 Skyliner 單程票（2 張）', sub:'選「成田機場 → 上野／日暮里」單程；含東京地鐵券的套票會多一張憑證'},
-  {id:'jrereg', when:'12/1 前', what:'註冊 JR-EAST Train Reservation 會員', sub:'繁體中文版；姓名不要加連字號；註冊完先登入一次確認。海外居民不能用えきねっと事前受付'},
-  {id:'shin1', when:'12/1 09:00', hot:true, what:'訂新幹線：12/31 大宮 → 越後湯澤（2 人）', sub:'JR-EAST Train Reservation，台灣時間 09:00 開賣；08:50 先登入'},
-  {id:'snoopy', when:'12/1 09:00', hot:true, what:'買史努比門票：12/31 10:30 時段', sub:'e-plus 海外版或 KKday，約 2,200 日圓／張；和新幹線同時開賣，兩人分工'},
-  {id:'shin2', when:'12/3 09:00', hot:true, what:'訂新幹線：1/3 越後湯澤 → 大宮（2 人）', sub:'JR-EAST Train Reservation'},
-  {id:'pickup', when:'12/29–30 晚', what:'在赤羽站售票機取新幹線車票'}
+  {id:'skyliner', when:'出發前', hot:true, what:'在京成官網買 Skyliner e-ticket（2 人、單程）並登錄臉部', sub:'只能單程；買完到臉部登錄頁，由代表 1 人用手機相機登錄；最多 4 人。兌換號碼／QR 也要存好當備案'},
+  {id:'jrereg', when:'已完成', what:'註冊 JR-EAST Train Reservation 會員', done:true},
+  {id:'shin1', when:'已完成', what:'訂新幹線：12/31 大宮 → 越後湯澤（2 人）', sub:'新幹線 e 票', done:true},
+  {id:'snoopy', when:'12/1 09:00', hot:true, what:'買史努比門票：12/31 10:30 時段', sub:'e-plus 海外版或 KKday，約 2,200 日圓／張'},
+  {id:'shin2', when:'已完成', what:'訂新幹線：1/3 越後湯澤 → 大宮（2 人）', sub:'新幹線 e 票', done:true},
+  {id:'suica', when:'出發前', what:'確認 12/31、1/3 兩筆都已綁定 Suica', sub:'訂單頁「ICカードの登録・変更」；每人刷自己綁定的那張，不用取紙本票'}
 ];
 
 const PLACES = [

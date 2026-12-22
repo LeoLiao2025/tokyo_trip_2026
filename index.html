@@ -228,11 +228,11 @@ const gm = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURICo
 const nav = ll => `https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}&travelmode=transit`;
 
 const DAYS = [
- { id:'d29', date:'2026-12-29', tab:'12/29', dow:'週二', title:'成田 → 台場 → 雪具街初逛', short:'成田 → 台場 → 神田小川町',
-   lead:'機場直接帶行李去台場，逛完回赤羽 check-in，晚上先去神田小川町看貨比價。',
-   route:['narita','nippori','shimbashi','divercity','akabane','ogawamachi','akabane'],
+ { id:'d29', date:'2026-12-29', tab:'12/29', dow:'週二', title:'成田 → 赤羽 check-in → 雪具街', short:'成田 → 赤羽 → 神田小川町',
+   lead:'先回赤羽 check-in 放行李，下午到晚上全部留給神田小川町雪具街。',
+   route:['narita','nippori','akabane','ogawamachi','akabane'],
    alerts:[
-     {t:'DiverCity 與雪具街多數店家平日 20:00 關門。'},
+     {t:'雪具街 FUSO、Liberty 19:30 關門，其他店約 20:00 關門。'},
      {t:'Skyliner 用官網 e-ticket + 刷臉（Face Check in Go）：不用換票，刷臉後自動出票，座位由系統分配。', info:true}
    ],
    items:[
@@ -247,30 +247,25 @@ const DAYS = [
             'Skyliner 往上野方向在「1 號月台」（成田スカイアクセス線）；3 號月台是京成本線的一般列車，不要搭錯',
             '車票到下車前都要收好',
             '萬一刷臉失敗：帶著購票時的兌換號碼或兌換 QR Code，到京成售票處改用一般換票（可以選座位）']},
-    {type:'move', t:'14:35', end:'14:55', legs:[['JR 山手線（外回り）',C.yamanote]], from:'日暮里', to:'新橋', dur:'約 20 分',
+    {type:'move', t:'14:35', end:'15:05', legs:[['JR 山手線（內回り）',C.yamanote],['JR 京濱東北線',C.keihin]], from:'日暮里', to:'赤羽', dur:'約 30 分（含出站）',
       tips:['刷臉開的票不能過自動閘門，要從「有人窗口」出站（京成官網規定）',
             '建議走法：下車後往京成「北改札口」，把車票交給旁邊有人窗口的站務員出站 → 走到旁邊的 JR 北改札口，用 Suica 正常刷卡進站',
             '不要走「京成線のりかえ口」的自動閘門；那裡旁邊也有有人窗口，但能不能直接幫 Suica 補 JR 進站紀錄沒有官方說明',
-            '搭山手線「上野・東京方面」（外回り）直達新橋，不用轉車',
-            '不要搭京濱東北線：白天（約 10:30–15:30）它是快速運轉，日暮里和新橋都不停']},
-    {type:'move', t:'15:00', end:'15:20', legs:[['百合海鷗號',C.yuri]], from:'新橋', to:'台場', dur:'約 20 分（含步行）',
-      tips:['新橋站內走到百合海鷗號約 5–8 分，有電梯']},
-    {type:'stop', t:'15:25', mp:'divercity', title:'DiverCity Tokyo Plaza', dur:'1h20m',
-      tags:[['平日 20:00 關門','warn']],
-      notes:['先寄行李：1F 靠東京電訊站入口的大型置物櫃，700 日圓，共 7 格（2 人需要 2 格）','大型櫃內部約 85.6 × 34.2 × 66.3 cm，行李箱厚度超過 34 cm 會放不下','2F 哆啦A夢未來百貨（12/1 改裝重開）＋ 鋼彈立像','置物櫃滿了：改用東京電訊站內的置物櫃']},
-    {type:'move', t:'16:45', end:'17:40', legs:[['臨海線',C.rinkai],['埼京線直通',C.saikyo]], from:'東京電訊站', to:'赤羽', dur:'約 50 分',
-      tips:['1F 置物櫃走到東京電訊站約 3 分','部分班次需在大崎轉車']},
-    {type:'stop', t:'17:45', mp:'akabane', title:'AKABANEHOLIC HOTEL check-in', dur:'15m',
-      notes:['放行李後輕裝出門']},
-    {type:'move', t:'18:00', end:'18:35', legs:[['JR 京濱東北線',C.keihin],['步行 12 分',C.walk]], from:'赤羽', to:'神田小川町', dur:'約 35 分'},
-    {type:'stop', t:'18:35', mp:'ogawamachi', title:'神田小川町雪具街（初逛）', dur:'1h25m',
-      tags:[['看貨比價','ok'],['約 20:00 關門','warn']],
-      notes:['FUSO SNOWBOARD、F.JANCK、ムラサキスポーツ神田小川町店','Liberty（神田小川町 2-6-1）','select snowboard（神田小川町 3-2-14 ユースクエアビル 1F）','地圖放大可以看到每家店的位置','FUSO、Liberty 平日 19:30 關門，先逛這兩間','正式採購留到 12/30 中午']},
-    {type:'stop', t:'20:00', title:'神田晚餐', dur:'1h', notes:['神田咖哩或附近餐廳']},
+            '先搭山手線「池袋・新宿方面」（內回り）2 站到田端，再換京濱東北線「赤羽・大宮方面」',
+            '白天（約 10:30–15:30）京濱東北線快速不停日暮里，所以要在田端換車']},
+    {type:'stop', t:'15:05', mp:'akabane', title:'AKABANEHOLIC HOTEL check-in', dur:'25m',
+      tags:[['15:00 起可入住','ok']],
+      notes:['行李放房間，輕裝出門','如果出關或入境太久，先寄放行李就出發，不要壓縮雪具街時間']},
+    {type:'move', t:'15:30', end:'16:05', legs:[['JR 京濱東北線',C.keihin],['步行 12 分',C.walk]], from:'赤羽', to:'神田小川町', dur:'約 35 分',
+      tips:['在秋葉原下車，再步行約 12 分']},
+    {type:'stop', t:'16:05', mp:'ogawamachi', title:'神田小川町雪具街', dur:'3h45m',
+      tags:[['主要行程','ok'],['19:30 起陸續關門','warn']],
+      notes:['先逛 19:30 關門的 FUSO SNOWBOARD、Liberty（神田小川町 2-6-1）','再逛約 20:00 關門的 F.JANCK、ムラサキスポーツ、select snowboard（3-2-14 ユースクエアビル 1F）','需要試穿的雪靴先看，最花時間','看中的可以當天就買，直接帶回飯店；還沒決定的 12/30 再來','地圖放大可以看到每家店的位置']},
+    {type:'stop', t:'20:00', title:'神田晚餐', dur:'1h', notes:['附近的 辻田 味噌の章（味噌拉麵）開到 22:30，或找神田咖哩']},
     {type:'move', t:'21:00', end:'21:25', legs:[['JR 京濱東北線',C.keihin]], from:'神田', to:'赤羽', dur:'約 25 分'}
    ]},
- { id:'d30', date:'2026-12-30', tab:'12/30', dow:'週三', title:'mont-bell → 雪具街採購 → 銀座 → 表參道 → 新宿燒肉・補貨', short:'御徒町 → 神田 → 銀座 → 表參道 → 新宿',
-   lead:'整天逛街日。中午前在雪具街正式採購，下午銀座、傍晚表參道，晚上新宿吃燒肉，再去唐吉軻德和藥妝店補貨，搭埼京線直接回赤羽。',
+ { id:'d30', date:'2026-12-30', tab:'12/30', dow:'週三', title:'mont-bell → 雪具街補買 → 銀座 → 表參道 → 新宿燒肉・補貨', short:'御徒町 → 神田 → 銀座 → 表參道 → 新宿',
+   lead:'整天逛街日。中午前在雪具街補買，下午銀座、傍晚表參道，晚上新宿吃燒肉，再去唐吉軻德和藥妝店補貨，搭埼京線直接回赤羽。',
    route:['akabane','montbell','ogawamachi','ginza','omotesando','yakiniku','akabane'],
    alerts:[
      {t:'燒肉店只有 14 席，要先訂位（19:15、2 位）。'},
@@ -284,9 +279,9 @@ const DAYS = [
       tags:[['10:00 開門','ok']], notes:['旁邊是阿美橫町，年末人潮多']},
     {type:'move', t:'10:55', end:'11:15', legs:[['JR 山手線',C.yamanote],['步行 12 分',C.walk]], from:'御徒町', to:'神田小川町', dur:'約 20 分',
       tips:['JR 搭一站到秋葉原，再步行約 12 分']},
-    {type:'stop', t:'11:15', mp:'ogawamachi', title:'神田小川町雪具街（正式採購）', dur:'1h40m',
-      tags:[['兩天合計約 3h05m','ok'],['多數店 11:30 開門','warn']],
-      notes:['先逛 ムラサキスポーツ（10:00 開門）','11:30 開門：F.JANCK、FUSO、Liberty；12:00 開門：select snowboard','依 12/29 比價結果下手','大件（板子、雪靴）之後要拎著逛銀座和表參道，可先考慮尺寸']},
+    {type:'stop', t:'11:15', mp:'ogawamachi', title:'神田小川町雪具街（補買）', dur:'1h40m',
+      tags:[['兩天合計約 5h25m','ok'],['多數店 11:30 開門','warn']],
+      notes:['先逛 ムラサキスポーツ（10:00 開門）','11:30 開門：F.JANCK、FUSO、Liberty；12:00 開門：select snowboard','買 12/29 還沒決定的東西；都買齊了就縮短或跳過','大件（板子、雪靴）之後要拎著逛銀座和表參道，可先考慮尺寸']},
     {type:'move', t:'12:55', end:'13:05', legs:[['步行約 8 分',C.walk]], from:'神田小川町', to:'香川一福', dur:'約 10 分'},
     {type:'stop', t:'13:05', mp:['ippuku'], title:'午餐：香川一福 神田店（讚岐烏龍麵）', dur:'40m',
       tags:[['只收現金','warn'],['11:00–20:00',''],['有英文菜單','ok']],
@@ -397,10 +392,9 @@ const PTS = {
   matcha:{name:'The Matcha Tokyo', ll:[35.666926,139.706365], kind:'shop', g:'omotesando', gq:'The Matcha Tokyo 表参道'},
   kiddy:{name:'Kiddy Land', ll:[35.667733,139.706547], kind:'shop', g:'omotesando', gq:'キデイランド 原宿店'},
   nippori:{name:'日暮里', ll:[35.7281,139.7710], kind:'node', gq:'日暮里駅'},
-  shimbashi:{name:'新橋', ll:[35.6663,139.7583], kind:'node', gq:'新橋駅'},
   shibuya:{name:'澀谷', ll:[35.6580,139.7016], kind:'node', gq:'渋谷駅'}
 };
-const CITY = ['akabane','divercity','ogawamachi','montbell','ginza','omotesando','yakiniku','nippori','shimbashi'];
+const CITY = ['akabane','divercity','ogawamachi','montbell','ginza','omotesando','yakiniku','nippori'];
 const ALL = Object.keys(PTS).filter(k=>!PTS[k].nofit);
 
 const TODOS = [

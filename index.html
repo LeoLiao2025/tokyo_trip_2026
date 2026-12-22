@@ -65,6 +65,11 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var
 .progress{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
 .bar{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden;max-width:220px}
 .bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .25s}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.plans button{display:grid;gap:2px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.plans button span{font-size:12.5px;color:var(--muted)}
+.plans button[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:#fff}
+.plans button[aria-pressed=true] span{color:#fff}
 .alerts{display:grid;gap:6px;margin-bottom:18px}
 .alert{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:8px 12px;font-size:13.5px}
 .alert.info{background:var(--accent-soft);color:var(--accent)}
@@ -202,7 +207,7 @@ td.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-spa
   <header class="top">
     <div class="eyebrow">2026.12.29 – 12.31 · Tokyo</div>
     <h1>東京年末行程</h1>
-    <p class="sub">三天逛街，12/31 晚上搭上越新幹線前往越後湯澤。</p>
+    <p class="sub">三天逛街，12/31 傍晚搭上越新幹線前往越後湯澤。</p>
     <div class="facts">
       <span class="fact">住宿 <b>AKABANEHOLIC HOTEL</b>（赤羽）</span>
       <span class="fact">行李 <b>29 吋 × 3</b></span>
@@ -215,7 +220,7 @@ td.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-spa
   </nav>
 
   <main id="view"></main>
-  <p class="foot">勾選狀態只存在這支手機（或這台電腦）的瀏覽器裡。營業時間與票價以 2026 年 11 月查詢結果為準，出發前請再確認。底圖：國土地理院（地理院タイル）。</p>
+  <p class="foot">勾選狀態只存在這支手機（或這台電腦）的瀏覽器裡。營業時間與票價以 2026 年 12 月查詢結果為準，出發前請再確認。底圖：國土地理院（地理院タイル）。</p>
 </div>
 <div class="toast" id="toast" hidden></div>
 
@@ -266,6 +271,7 @@ const DAYS = [
    ]},
  { id:'d30', date:'2026-12-30', tab:'12/30', dow:'週三', title:'mont-bell → 雪具街補買 → 銀座 → 表參道 → 新宿燒肉・補貨', short:'御徒町 → 神田 → 銀座 → 表參道 → 新宿',
    lead:'整天逛街日。中午前在雪具街補買，下午銀座、傍晚表參道，晚上新宿吃燒肉，再去唐吉軻德和藥妝店補貨，搭埼京線直接回赤羽。',
+   plan:'a',
    route:['akabane','montbell','ogawamachi','ginza','omotesando','yakiniku','akabane'],
    alerts:[
      {t:'燒肉店只有 14 席，要先訂位（19:15、2 位）。'},
@@ -327,12 +333,13 @@ const DAYS = [
       notes:['唐吉軻德步行約 2 分，在往 JR 新宿站的路上','備案：松本清 新宿歌舞伎町店（歌舞伎町 1-17-10），也是 24 小時']},
     {type:'move', t:'22:15', end:'22:40', legs:[['JR 埼京線',C.saikyo]], from:'新宿', to:'赤羽', dur:'約 15 分'}
    ]},
- { id:'d31', date:'2026-12-31', tab:'12/31', dow:'週四', title:'史努比博物館 → 上越新幹線往越後湯澤', short:'赤羽 → 南町田 → 大宮 → 越後湯澤',
-   lead:'早上分開寄放三件行李，輕裝去南町田，下午回赤羽取兩件後從大宮搭新幹線。',
-   route:['akabane','shibuya','snoopy','shibuya','akabane','omiya','yuzawa','mori'],
+ { id:'d31', date:'2026-12-31', tab:'12/31', dow:'週四', title:'台場 → 上越新幹線往越後湯澤', short:'赤羽 → 台場 → 大宮 → 越後湯澤',
+   lead:'早上寄放三件行李，輕裝去台場，13:30 回赤羽取兩件，再從大宮搭 16:21 的新幹線。',
+   route:['akabane','divercity','akabane','omiya','yuzawa','mori'],
    alerts:[
-     {t:'新幹線要劃位：12/1（二）台灣時間 09:00 開賣，除夕人潮多。'},
-     {t:'沒買到史努比預售票：當天 08:30 看官網的現場票公告；沒有就改去池袋、川越或淺草。', info:true}
+     {t:'新幹線 とき 87 號，16:21 大宮發車，指定席。錯過很難補到位子。'},
+     {t:'13:30 離開台場，最晚 14:00：附近的 Comiket 16:00 散場，之後車站會很擠。'},
+     {t:'除夕多數店家提早關門，晚餐先在大宮站買好。', info:true}
    ],
    items:[
     {type:'stop', t:'08:40', mp:'akabane', title:'退房，A 交給飯店保管', dur:'10m',
@@ -340,23 +347,85 @@ const DAYS = [
       notes:['告訴櫃台 1/3 還有一筆訂房','手機留著飯店回信截圖備用']},
     {type:'stop', t:'09:00', mp:'akabane', title:'寄放 B、C', dur:'10m',
       tags:[['方式待定','warn']],
-      notes:['方案一：ecbo cloak「ビッグエコー赤羽駅前本店」（東口步行 0 分，09:00 開門），2 件約 1,600 日圓，可預約','方案二：赤羽站大型置物櫃 700 日圓，東口 6 格（只收現金）、西口 5 格、北剪票口內 2 格','赤羽滿了：帶到南町田站（大型 5、特大 5，只收 IC 卡）或博物館衣帽間']},
-    {type:'move', t:'09:15', end:'10:25', legs:[['埼京線',C.saikyo],['田園都市線 急行',C.denen]], from:'赤羽', to:'南町田 Grandberry Park', dur:'約 1h10m',
-      tips:['在澀谷轉田園都市線','田園都市線在地下深處，轉乘約 5–10 分']},
-    {type:'stop', t:'10:30', mp:'snoopy', title:'史努比博物館', dur:'2h',
-      tags:[['入館時段 10:30','ok'],['平日 18:00 閉館','']],
-      notes:['車站步行 4 分','出示手機 QR Code 入館，入館後不限停留時間','館內商店 BROWN\'S STORE 也需要門票，離開後不能再入館','用車站置物櫃的話不必等 09:00，可改訂 10:00 時段']},
-    {type:'stop', t:'12:30', mp:'snoopy', title:'Grandberry Park 午餐、逛 outlet', dur:'1h15m'},
-    {type:'move', t:'13:45', end:'14:55', legs:[['田園都市線',C.denen],['埼京線',C.saikyo]], from:'南町田', to:'赤羽', dur:'約 1h10m'},
-    {type:'stop', t:'15:00', mp:'akabane', title:'取回 B、C', dur:'10m'},
-    {type:'move', t:'15:15', end:'15:35', legs:[['JR 埼京線／宇都宮線',C.saikyo]], from:'赤羽', to:'大宮', dur:'約 15 分'},
-    {type:'move', t:'15:45', end:'16:45', mp:'omiya', title:'上越新幹線往越後湯澤', legs:[['上越新幹線',C.joetsu]], from:'大宮', to:'越後湯澤', dur:'約 1h',
-      tips:['指定席，最繁忙期每趟約 7,000 日圓','12/29 或 12/30 晚上先在赤羽站售票機取票']},
-    {type:'stop', t:'16:45', mp:['yuzawa','mori'], title:'越後湯澤 → Mori．森 Nakazato', dur:'待確認',
+      notes:['方案一：ecbo cloak「ビッグエコー赤羽駅前本店」（東口步行 0 分，09:00 開門），2 件約 1,600 日圓，可預約','方案二：赤羽站大型置物櫃 700 日圓，東口 6 格（只收現金）、西口 5 格、北剪票口內 2 格','不要帶大行李去台場：早上和去 Comiket 的人同方向，車上很擠']},
+    {type:'move', t:'09:20', end:'10:15', legs:[['埼京線直通',C.saikyo],['臨海線',C.rinkai]], from:'赤羽', to:'東京電訊站', dur:'約 55 分（含步行）',
+      tips:['搭「新木場」方面的直通車不用轉車；不是直通的班次，在大崎換臨海線','臨海線當天有加開早上和白天的班次','在「東京電訊站（東京テレポート）」下車，不要跟著人潮坐到國際展示場']},
+    {type:'stop', t:'10:15', mp:'divercity', title:'DiverCity Tokyo Plaza：哆啦A夢未來百貨', dur:'2h',
+      tags:[['商店 10:00–19:00','ok']],
+      notes:['哆啦A夢未來百貨在 2F，12/1 剛改裝重開；除夕營業時間沒有單獨公告，前一天再確認','2F 戶外廣場有實物大鋼彈立像']},
+    {type:'stop', t:'12:15', mp:'divercity', title:'DiverCity 午餐', dur:'1h15m',
+      tags:[['美食街 10:00–20:00',''],['餐廳 11:00–20:00','']],
+      notes:['吃完還有時間就繼續逛，13:30 準時走']},
+    {type:'move', t:'13:30', end:'14:25', legs:[['臨海線',C.rinkai],['埼京線直通',C.saikyo]], from:'東京電訊站', to:'赤羽', dur:'約 55 分（含步行）',
+      tips:['部分班次需在大崎轉車']},
+    {type:'stop', t:'14:25', mp:'akabane', title:'取回 B、C', dur:'40m',
+      tags:[['留有緩衝','ok']], notes:['拿完行李有空可以在車站買東西，15:05 前上車']},
+    {type:'move', t:'15:05', end:'15:20', legs:[['JR 埼京線／宇都宮線',C.saikyo]], from:'赤羽', to:'大宮', dur:'約 15 分'},
+    {type:'stop', t:'15:20', mp:'omiya', title:'大宮站：買晚餐、等車', dur:'1h',
+      notes:['買車站便當和除夕晚餐','16:05 前進新幹線閘門，找好月台','大行李放車廂最後一排後面或車廂間的行李區，先到先放']},
+    {type:'move', t:'16:21', end:'17:15', mp:'omiya', title:'上越新幹線往越後湯澤', legs:[['上越新幹線 とき 87 號',C.joetsu]], from:'大宮', to:'越後湯澤', dur:'54 分',
+      tips:['新幹線 e 票：每人刷自己綁定的那張 Suica 進出新幹線閘門，不用取紙本票','兩張 Suica 都已綁定；換過卡或手機要重新綁定','車廂和座位看 JR 的確認信，先截圖存手機']},
+    {type:'stop', t:'17:15', mp:['yuzawa','mori'], title:'越後湯澤 → Mori．森 Nakazato', dur:'待確認',
       tags:[['待確認','warn']],
-      notes:['交通：JR 上越線到越後中里（班次少）或計程車，先問住宿有沒有接送','確認最晚 check-in 時間','除夕晚上餐廳可能提早關門，晚餐可先在越後湯澤站買']}
+      notes:['到站時天已經黑了，可能下雪，手套和防滑鞋先拿出來','交通：JR 上越線到越後中里（班次少）或計程車，先問住宿有沒有接送','確認最晚 check-in 時間']}
    ]}
 ];
+/* 12/30 plan B: no ski street */
+const D30B = { plan:'b', title:'mont-bell → 銀座 → 表參道 → 新宿燒肉・補貨', short:'御徒町 → 神田午餐 → 銀座 → 表參道 → 新宿',
+   lead:'不去雪具街，多出來的時間分給 mont-bell、銀座和表參道。午餐、燒肉和晚上補貨與 A 方案相同。',
+   route:['akabane','montbell','ginza','omotesando','yakiniku','akabane'],
+   alerts:[
+     {t:'燒肉店只有 14 席，要先訂位（19:15、2 位）。'},
+     {t:'The Matcha Tokyo 18:50 關門，表參道這段不要拖太晚。'},
+     {t:'約 22:40 回到飯店，還要把戰利品整理成第三個行李箱；隔天 08:40 退房。', info:true}
+   ],
+   items:[
+    {type:'move', t:'09:25', end:'09:55', legs:[['JR 京濱東北線',C.keihin]], from:'赤羽', to:'御徒町', dur:'約 25 分', tips:['直達不用轉車']},
+    {type:'stop', t:'10:00', mp:'montbell', title:'mont-bell 御徒町店', dur:'1h10m',
+      tags:[['10:00 開門','ok'],['比 A 多 15 分','']], notes:['旁邊是阿美橫町，買完可以順便走一小段，年末人潮多']},
+    {type:'move', t:'11:10', end:'11:35', legs:[['JR 山手線',C.yamanote],['步行約 5 分',C.walk]], from:'御徒町', to:'香川一福', dur:'約 25 分（含步行）',
+      tips:['JR 搭 2 站到神田，再步行約 5 分']},
+    {type:'stop', t:'11:35', mp:['ippuku'], title:'午餐：香川一福 神田店（讚岐烏龍麵）', dur:'40m',
+      tags:[['只收現金','warn'],['11:00–20:00',''],['有英文菜單','ok']],
+      notes:['12:00 前到，比較不用排隊','先在點餐機買食券，再交給店員等帶位；先準備千圓鈔',
+             'カレーうどん（咖哩烏龍麵，招牌）、肉うどん（牛肉）、釜玉バターうどん（奶油生蛋拌麵）、とり天（炸雞天婦羅）',
+             '備案：辻田 味噌の章 小川町店（味噌拉麵），12/30 營業 11:00–15:00']},
+    {type:'move', t:'12:15', end:'12:35', legs:[['步行約 5 分',C.walk],['銀座線',C.ginza]], from:'香川一福', to:'銀座', dur:'約 20 分（含步行）',
+      tips:['走到神田站搭銀座線，直達銀座不用轉車']},
+    {type:'stop', t:'12:35', mp:'tokichi', title:'中村藤吉本店 銀座店（買餅乾）', dur:'20m',
+      tags:[['10:30–20:30','']], notes:['GINZA SIX 4F，直接去「銘茶売場」櫃台買，不用排咖啡廳的隊']},
+    {type:'stop', t:'12:55', mp:'lelabo', title:'Le Labo GINZA SIX 店', dur:'30m',
+      tags:[['10:30–20:30',''],['比 A 多 10 分','']],
+      notes:['同一棟樓的 1F，從側邊街道進去','排隊太長的話改去原宿店（神宮前 4-32-8，11:00–20:00），離 Onitsuka Tiger 步行約 3 分']},
+    {type:'stop', t:'13:30', mp:['gu','uniqlo'], title:'Uniqlo 銀座旗艦店 ＋ GU 銀座', dur:'1h30m',
+      tags:[['比 A 多 30 分','']], notes:['就在 GINZA SIX 對面一帶，兩店步行約 3 分','Uniqlo 有 12 層樓，先看樓層表再逛']},
+    {type:'stop', t:'15:10', mp:'globalwork', title:'GLOBAL WORK GINZA', dur:'35m',
+      tags:[['11:00–21:00',''],['比 A 多 10 分','']], notes:['マロニエゲート銀座 3，B1–2F','從 Uniqlo 步行約 8 分']},
+    {type:'move', t:'15:45', end:'16:05', legs:[['銀座線',C.ginza]], from:'銀座', to:'表參道', dur:'約 20 分（含步行）'},
+    {type:'stop', t:'16:05', mp:'shiro', title:'SHIRO 表參道本店', dur:'30m',
+      tags:[['10:00–20:00',''],['比 A 多 10 分','']], notes:['商店在 2F']},
+    {type:'stop', t:'16:40', mp:'onitsuka', title:'Onitsuka Tiger 表參道店', dur:'45m',
+      tags:[['11:00–20:00',''],['比 A 多 15 分','']],
+      notes:['東京最大的一間，款式和尺寸較齊','走幾步就有 THE ONITSUKA 和 NIPPON MADE（日本製）兩間，可以一起看']},
+    {type:'stop', t:'17:30', mp:['kiddy','matcha'], title:'Kiddy Land → The Matcha Tokyo', dur:'45m',
+      tags:[['Matcha 18:50 關門','warn'],['Kiddy Land 20:00 關門',''],['比 A 多 15 分','']], notes:['兩店步行約 2 分']},
+    {type:'stop', t:'18:20', mp:'headc', title:'ヘッドコンシェルジュ 神宮前店', dur:'25m',
+      tags:[['10:00–21:30','']], notes:['只逛店、買美髮用品，不用預約']},
+    {type:'move', t:'18:45', end:'19:10', legs:[['副都心線',C.fukutoshin],['步行約 10 分',C.walk]], from:'明治神宮前', to:'新宿三丁目', dur:'約 25 分',
+      tips:['神宮前店到明治神宮前站 7 號出口步行約 3 分']},
+    {type:'stop', t:'19:15', mp:'yakiniku', title:'炭火燒肉 一丁目', dur:'1h30m',
+      tags:[['需訂位','warn'],['全店可吸菸','']],
+      notes:['西武新宿站步行 1 分','招牌：牛赤身拼盤、厚切上等牛舌、王樣橫膈膜','平均約 4,000 日圓，可刷卡、Suica、PayPay']},
+    {type:'stop', t:'20:50', mp:'donki', title:'唐吉軻德 新宿歌舞伎町店', dur:'45m',
+      tags:[['24 小時','ok']],
+      notes:['燒肉店步行約 3 分，共 4 層樓，零食、伴手禮、藥妝都有','重的或大件的可以留到赤羽店買：一樣 24 小時，離飯店步行約 1 分']},
+    {type:'stop', t:'21:40', mp:'drug', title:'松本清 新宿店（藥妝）', dur:'30m',
+      tags:[['24 小時','ok']],
+      notes:['唐吉軻德步行約 2 分，在往 JR 新宿站的路上','備案：松本清 新宿歌舞伎町店（歌舞伎町 1-17-10），也是 24 小時']},
+    {type:'move', t:'22:15', end:'22:40', legs:[['JR 埼京線',C.saikyo]], from:'新宿', to:'赤羽', dur:'約 15 分'}
+   ]};
+const d30 = DAYS.find(d=>d.id==='d30');
+const D30A = Object.assign({}, d30);
 
 /* Coordinates: shops and lodging from the user's Google Maps list; stations from public data. */
 const PTS = {
@@ -365,7 +434,6 @@ const PTS = {
   akabane:{name:'赤羽・AKABANEHOLIC', ll:[35.778087,139.722215], kind:'main', gq:'AKABANEHOLIC HOTEL'},
   montbell:{name:'mont-bell 御徒町', ll:[35.706471,139.773788], kind:'main', gq:'モンベル 御徒町店'},
   yakiniku:{name:'新宿 炭火燒肉 一丁目', ll:[35.694884,139.700576], kind:'main', gq:'炭火焼肉 一丁目 新宿'},
-  snoopy:{name:'史努比博物館', ll:[35.510249,139.469484], kind:'main', far:true, gq:'スヌーピーミュージアム'},
   omiya:{name:'大宮站（新幹線）', ll:[35.9063,139.6240], kind:'main', far:true, gq:'大宮駅'},
   yuzawa:{name:'越後湯澤站', ll:[36.9363,138.8090], kind:'main', far:true, nofit:true, gq:'越後湯沢駅'},
   mori:{name:'Mori．森 Nakazato', ll:[36.910451,138.847400], kind:'main', far:true, nofit:true, gq:'越後湯澤 Mori 森 Nakazato'},
@@ -391,8 +459,7 @@ const PTS = {
   shiro:{name:'SHIRO 表參道', ll:[35.665811,139.709403], kind:'shop', g:'omotesando', gq:'SHIRO 表参道本店'},
   matcha:{name:'The Matcha Tokyo', ll:[35.666926,139.706365], kind:'shop', g:'omotesando', gq:'The Matcha Tokyo 表参道'},
   kiddy:{name:'Kiddy Land', ll:[35.667733,139.706547], kind:'shop', g:'omotesando', gq:'キデイランド 原宿店'},
-  nippori:{name:'日暮里', ll:[35.7281,139.7710], kind:'node', gq:'日暮里駅'},
-  shibuya:{name:'澀谷', ll:[35.6580,139.7016], kind:'node', gq:'渋谷駅'}
+  nippori:{name:'日暮里', ll:[35.7281,139.7710], kind:'node', gq:'日暮里駅'}
 };
 const CITY = ['akabane','divercity','ogawamachi','montbell','ginza','omotesando','yakiniku','nippori'];
 const ALL = Object.keys(PTS).filter(k=>!PTS[k].nofit);
@@ -400,20 +467,20 @@ const ALL = Object.keys(PTS).filter(k=>!PTS[k].nofit);
 const TODOS = [
   {id:'hotel', when:'已完成', what:'飯店保管 A（12/31 → 1/3）', sub:'飯店已回信同意，免費', done:true},
   {id:'yakiniku', when:'這幾天', hot:true, what:'燒肉訂位：12/30 19:15、2 位', sub:'炭火燒肉 一丁目，050-5487-1771'},
-  {id:'bc', when:'12/31 前', what:'決定 B、C 用 ecbo 或車站置物櫃', sub:'用 ecbo 的話：ビッグエコー赤羽駅前本店，12/31 09:00 → 15:30，行李箱 2 件'},
+  {id:'bc', when:'12/31 前', what:'決定 B、C 用 ecbo 或車站置物櫃', sub:'用 ecbo 的話：ビッグエコー赤羽駅前本店，12/31 09:00 → 15:00，行李箱 2 件'},
   {id:'mori', when:'出發前', what:'確認越後湯澤站 → Mori．森 Nakazato', sub:'交通方式、最晚 check-in、除夕晚餐'},
   {id:'skyliner', when:'已完成', what:'Skyliner e-ticket（2 人、單程）購買並登錄臉部', sub:'兌換號碼／QR Code 截圖存好，刷臉失敗時拿到櫃台換票；刷臉前先拿下帽子、口罩、墨鏡', done:true},
   {id:'jrereg', when:'已完成', what:'註冊 JR-EAST Train Reservation 會員', done:true},
-  {id:'shin1', when:'已完成', what:'訂新幹線：12/31 大宮 → 越後湯澤（2 人）', sub:'新幹線 e 票', done:true},
-  {id:'snoopy', when:'12/1 09:00', hot:true, what:'買史努比門票：12/31 10:30 時段', sub:'e-plus 海外版或 KKday，約 2,200 日圓／張'},
-  {id:'shin2', when:'已完成', what:'訂新幹線：1/3 越後湯澤 → 大宮（2 人）', sub:'新幹線 e 票', done:true},
-  {id:'suica', when:'出發前', what:'確認 12/31、1/3 兩筆都已綁定 Suica', sub:'訂單頁「ICカードの登録・変更」；每人刷自己綁定的那張，不用取紙本票'}
+  {id:'shin1', when:'已完成', what:'訂新幹線：12/31 大宮 → 越後湯澤（2 人）', sub:'とき 87 號，16:21 → 17:15，指定席', done:true},
+  {id:'shin2', when:'已完成', what:'訂新幹線：1/3 越後湯澤 → 大宮（3 人）', sub:'たにがわ 88 號，17:33 → 18:25，指定席', done:true},
+  {id:'suica', when:'已完成', what:'新幹線綁定 Suica：12/31、1/3 兩筆', sub:'每人刷自己綁定的那張進出閘門，不用取紙本票', done:true},
+  {id:'dora', when:'12/30 晚', what:'確認哆啦A夢未來百貨 12/31 營業時間', sub:'DiverCity 商店當天 10:00–19:00，店家可能不同'}
 ];
 
 const PLACES = [
   {area:'赤羽', name:'AKABANEHOLIC HOTEL', addr:'東京都北區赤羽 1-4-4', info:'Check-in 15:00／Check-out 11:00', tel:'03-6903-8406', q:'AKABANEHOLIC HOTEL'},
   {area:'赤羽', name:'ビッグエコー赤羽駅前本店（ecbo）', addr:'東京都北區赤羽 1-8-4 赤羽商事ビル', info:'09:00–隔天 04:30', tel:'03-5249-3600', q:'ビッグエコー赤羽駅前本店'},
-  {area:'台場', name:'DiverCity Tokyo Plaza', addr:'東京都江東區青海 1-1-10', info:'平日 11:00–20:00・哆啦A夢未來百貨在 2F', q:'ダイバーシティ東京 プラザ'},
+  {area:'台場', name:'DiverCity Tokyo Plaza', addr:'東京都江東區青海 1-1-10', info:'12/31 商店 10:00–19:00、美食街 10:00–20:00・哆啦A夢未來百貨在 2F', q:'ダイバーシティ東京 プラザ'},
   {area:'神田小川町', name:'ムラサキスポーツ 神田小川町店', addr:'東京都千代田區神田小川町 2-4-8', info:'10:00–20:00', q:'ムラサキスポーツ 神田小川町店'},
   {area:'神田小川町', name:'Liberty', addr:'東京都千代田區神田小川町 2-6-1', info:'平日 11:30–19:30', q:'Liberty 神田小川町 2-6-1'},
   {area:'神田小川町', name:'select snowboard', addr:'東京都千代田區神田小川町 3-2-14 ユースクエアビル 1F', info:'12:00–20:00', q:'select snowboard 神田小川町'},
@@ -428,22 +495,26 @@ const PLACES = [
   {area:'新宿', name:'炭火燒肉 一丁目', addr:'東京都新宿區歌舞伎町 1-26-1 風月會館ビル 2F', info:'平日 17:00–24:00・週一公休・14 席', tel:'050-5487-1771', q:'炭火焼肉 一丁目 新宿'},
   {area:'新宿', name:'唐吉軻德 新宿歌舞伎町店', addr:'東京都新宿區歌舞伎町 1-16-5', info:'24 小時', q:'ドン・キホーテ 新宿歌舞伎町店'},
   {area:'新宿', name:'松本清 新宿店', addr:'東京都新宿區新宿 3-23-14', info:'24 小時', tel:'03-5363-2150', q:'マツモトキヨシ 新宿3-23-14'},
-  {area:'赤羽', name:'唐吉軻德 赤羽店', addr:'東京都北區赤羽 1-5-4', info:'24 小時・飯店旁', q:'ドン・キホーテ 赤羽'},
-  {area:'南町田', name:'史努比博物館', addr:'東京都町田市鶴間 3-1-4', info:'平日 10:00–18:00（最後入館 17:30）・1/1 休館', q:'スヌーピーミュージアム'}
+  {area:'赤羽', name:'唐吉軻德 赤羽店', addr:'東京都北區赤羽 1-5-4', info:'24 小時・飯店旁', q:'ドン・キホーテ 赤羽'}
 ];
 
 const LUGGAGE = [
   ['A','戰利品等，放到 1/3','AKABANEHOLIC 櫃台','12/31 08:40 → 1/3 晚上','免費'],
-  ['B','帶去湯澤','ecbo 或赤羽站置物櫃（待定）','12/31 09:00 → 15:00','ecbo 800／置物櫃 700 日圓'],
-  ['C','帶去湯澤','同 B','12/31 09:00 → 15:00','ecbo 800／置物櫃 700 日圓']
+  ['B','帶去湯澤','ecbo 或赤羽站置物櫃（待定）','12/31 09:00 → 14:25','ecbo 800／置物櫃 700 日圓'],
+  ['C','帶去湯澤','同 B','12/31 09:00 → 14:25','ecbo 800／置物櫃 700 日圓']
 ];
 
 /* visits per map point, derived from the day lists */
-const VISITS = {};
-DAYS.forEach(d => d.items.forEach((it,i) => {
-  if(!it.mp) return;
-  [].concat(it.mp).forEach(mp => (VISITS[mp] = VISITS[mp] || []).push({day:d.id, tab:d.tab, t:it.t, title:it.title, key:`${d.id}:${i}`}));
-}));
+let VISITS = {};
+const rowKey = (d,i) => `${d.id}:${d.plan==='b'?'b':''}${i}`;
+function buildVisits(){
+  VISITS = {};
+  DAYS.forEach(d => d.items.forEach((it,i) => {
+    if(!it.mp) return;
+    [].concat(it.mp).forEach(mp => (VISITS[mp] = VISITS[mp] || []).push({day:d.id, tab:d.tab, t:it.t, title:it.title, key:rowKey(d,i)}));
+  }));
+}
+function setPlan(p){ Object.assign(d30, p==='b' ? D30B : D30A); buildVisits(); }
 const visitsFor = id => VISITS[id] || VISITS[PTS[id].g] ||
   (PTS[id].kind==='grp' ? Object.values(Object.fromEntries(Object.keys(PTS).filter(k=>PTS[k].g===id).flatMap(k=>VISITS[k]||[]).map(v=>[v.key,v]))).sort((a,b)=>(a.day+a.t).localeCompare(b.day+b.t)) : []);
 const daysFor = id => {
@@ -456,6 +527,7 @@ const store = {
   get(k,d){try{const v=localStorage.getItem('tk26:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem('tk26:'+k,JSON.stringify(v))}catch(e){}}
 };
+setPlan(store.get('plan30','a'));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const todayTokyo = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo'}).format(new Date());
@@ -476,7 +548,7 @@ function renderTabs(cur){
 /* ---------------- day list ---------------- */
 function dayHTML(d){
   const rows = d.items.map((it,i) => {
-    const key = `${d.id}:${i}`;
+    const key = rowKey(d,i);
     const mps = it.mp ? [].concat(it.mp) : [];
     if(it.type==='move'){
       const legs = it.legs.map(l=>`<span class="ln" style="--c:${l[1]}">${esc(l[0])}</span>`).join('<span class="arrow">→</span>');
@@ -502,6 +574,7 @@ function dayHTML(d){
   }).join('');
   return `<div class="dayhead"><button class="backmap" data-tab="map">← 回到地圖</button><div class="eyebrow">${esc(d.tab)} ${esc(d.dow)}</div><h2>${esc(d.title)}</h2><p>${esc(d.lead)}</p>
     <div class="progress"><span id="prog-txt"></span><div class="bar"><i id="prog-bar"></i></div></div></div>
+    ${d.plan?`<div class="plans" role="group" aria-label="選擇方案"><button data-plan="a" aria-pressed="${d.plan==='a'}"><b>A 方案</b><span>去雪具街補買</span></button><button data-plan="b" aria-pressed="${d.plan==='b'}"><b>B 方案</b><span>不去雪具街，逛久一點</span></button></div>`:''}
     <div class="alerts">${d.alerts.map(a=>`<div class="alert${a.info?' info':''}">${esc(a.t)}</div>`).join('')}</div>
     <ol class="tl">${rows}</ol>`;
 }
@@ -519,7 +592,7 @@ function prepHTML(){
     ${p.tel?`<p>電話 <a href="tel:+81${p.tel.replace(/^0/,'').replace(/-/g,'')}">${esc(p.tel)}</a></p>`:''}
     <a href="${gm(p.q)}" target="_blank" rel="noopener">Google 地圖</a></div>`).join('');
   return `<div class="dayhead"><div class="eyebrow">出發前</div><h2>行李、待辦與店家</h2><p>三件 29 吋行李的去向、出發前要完成的預約，以及各點的地址。</p></div>
-    <section class="block"><h3>待辦清單</h3><p>時間都是台灣時間。橘色是有固定開賣時間的項目。</p><ul class="todos">${todos}</ul></section>
+    <section class="block"><h3>待辦清單</h3><p>時間都是台灣時間。橘色是最急的項目。</p><ul class="todos">${todos}</ul></section>
     <section class="block"><h3>12/31 行李安排</h3>
       <div class="tablewrap"><table><thead><tr><th>行李</th><th>用途</th><th>寄放處</th><th>時間</th><th>費用</th></tr></thead><tbody>${lug}</tbody></table></div>
       <p>1/3 回飯店時出示那筆訂房的確認編號領回 A。車站置物櫃最多放 3 天，所以 A 不放車站。</p></section>
@@ -538,9 +611,9 @@ function mapHTML(){
   const legend = DAYS.map(d=>`<button class="lg" style="--c:${DC[d.id]}" data-tab="${d.id}" data-hl="${d.id}">${d.tab} ${d.dow}</button>`).join('');
   const cards = DAYS.map(d=>{
     const n = d.items.filter(i=>i.type==='stop').length;
-    return `<button class="daycard" style="--dc:${DC[d.id]}" data-tab="${d.id}" data-hl="${d.id}"><span class="d">${d.tab} ${d.dow}・${n} 站</span><b>${esc(d.short)}</b><span class="s">${esc(d.lead)}</span><span class="go">看當天行程 →</span></button>`;
+    return `<button class="daycard" style="--dc:${DC[d.id]}" data-tab="${d.id}" data-hl="${d.id}"><span class="d">${d.tab} ${d.dow}・${n} 站${d.plan?`・${d.plan.toUpperCase()} 方案`:''}</span><b>${esc(d.short)}</b><span class="s">${esc(d.lead)}</span><span class="go">看當天行程 →</span></button>`;
   }).join('');
-  const fars = [['narita','成田機場'],['snoopy','史努比博物館'],['omiya','大宮'],['yuzawa','越後湯澤・Mori']]
+  const fars = [['narita','成田機場'],['omiya','大宮'],['yuzawa','越後湯澤・Mori']]
     .map(f=>`<button class="far" data-fly="${f[0]}">${f[1]}</button>`).join('');
   return `<div class="maphead"><h2>三天路線</h2><p>雙指縮放、拖曳移動；點地點看當天安排與導航。</p></div>
     <div class="mapbox" id="mapbox">
@@ -752,6 +825,8 @@ document.addEventListener('click', e=>{
   if(fly){ document.getElementById('mapbox').scrollIntoView({block:'center', behavior: reduceMotion?'auto':'smooth'}); focusPoint(fly.dataset.fly); return; }
   const tab = e.target.closest('[data-tab]');
   if(tab){ go(tab.dataset.tab); return; }
+  const pl = e.target.closest('[data-plan]');
+  if(pl){ store.set('plan30', pl.dataset.plan); setPlan(pl.dataset.plan); render('d30'); return; }
   const cp = e.target.closest('[data-copy]');
   if(cp){
     const done = ()=>{ cp.textContent='已複製'; setTimeout(()=>cp.textContent='複製',1500); };

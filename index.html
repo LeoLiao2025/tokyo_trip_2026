@@ -227,13 +227,13 @@ td.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-spa
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const C = { sky:'#1E5BA8', keihin:'#00B2E5', yuri:'#1A8FB5', rinkai:'#00418E', saikyo:'#00AC9A',
-  hibiya:'#9C9E9A', marunouchi:'#F62E36', ginza:'#FF9500', yamanote:'#80C241', denen:'#20A288', joetsu:'#E85298', fukutoshin:'#9C5E31', walk:'#B9C0CC' };
+  hibiya:'#9C9E9A', marunouchi:'#F62E36', ginza:'#FF9500', yamanote:'#80C241', denen:'#20A288', joetsu:'#E85298', chiyoda:'#00BB85', fukutoshin:'#9C5E31', walk:'#B9C0CC' };
 const DC = { d29:'#2C6FBF', d30:'#D27326', d31:'#2E8B57' };
 const gm = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 const nav = ll => `https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}&travelmode=transit`;
 
 const DAYS = [
- { id:'d29', date:'2026-12-29', tab:'12/29', dow:'週二', title:'成田 → 赤羽 check-in → 雪具街 → 秋葉原', short:'成田 → 赤羽 → 神田小川町 → 秋葉原',
+ { id:'d29', date:'2026-12-29', tab:'12/29', dow:'週二', title:'成田 → 赤羽 check-in → 雪具街 → 秋葉原', short:'成田 → 赤羽 → 神田小川町 → 秋葉原', plan:'a',
    lead:'先回赤羽 check-in 放行李，傍晚逛神田小川町雪具街，在雪具街旁吃晚餐，再走到秋葉原逛街。',
    route:['narita','nippori','akabane','ogawamachi','akabane'],
    alerts:[
@@ -265,7 +265,7 @@ const DAYS = [
       tips:['在秋葉原下車，再步行約 12 分']},
     {type:'stop', t:'16:05', mp:'ogawamachi', title:'神田小川町雪具街', dur:'2h30m',
       tags:[['主要行程','ok'],['18:35 去吃晚餐','']],
-      notes:['先逛 FUSO SNOWBOARD、Liberty（神田小川町 2-6-1）','再逛 F.JANCK、ムラサキスポーツ、select snowboard（3-2-14 ユースクエアビル 1F）','需要試穿的雪靴先看，最花時間','看中的可以當天就買，直接帶回飯店；還沒決定的 12/30 再來','地圖放大可以看到每家店的位置']},
+      notes:['先逛 FUSO SNOWBOARD、Liberty（神田小川町 2-6-1）','再逛 F.JANCK、ムラサキスポーツ、select snowboard（3-2-14 ユースクエアビル 1F）','需要試穿的雪靴先看，最花時間','看中的當天就買，直接帶回飯店；12/30 兩個方案都不會再回雪具街','地圖放大可以看到每家店的位置']},
     {type:'stop', t:'18:40', mp:['diner','ponchi'], title:'晚餐：The Diner 或 神田ポンチ軒（二選一）', dur:'50m',
       tags:[['看哪間有位子','ok'],['19:30 離開','']],
       notes:['The Diner：美式餐廳，漢堡、辣醬漢堡、飯類；在 F.JANCK 旁，開到隔天 2:00，可刷卡、可訂位','神田ポンチ軒：炸豬排；在 Liberty 旁，17:30 開始晚餐，最後點餐約 20:30，常要排隊','兩間走路約 1–2 分，其中一間客滿就換另一間','ポンチ軒 12/29 是否營業還沒確認，出發前可打 03-3293-2110']},
@@ -286,58 +286,48 @@ const DAYS = [
     {type:'move', t:'22:25', end:'22:50', legs:[['JR 京濱東北線',C.keihin]], from:'秋葉原', to:'赤羽', dur:'約 25 分',
       tips:['搭「赤羽・大宮方面」，不用轉車']}
    ]},
- { id:'d30', date:'2026-12-30', tab:'12/30', dow:'週三', title:'mont-bell → 雪具街補買 → 銀座 → 表參道 → 新宿燒肉・補貨', short:'御徒町 → 神田 → 銀座 → 表參道 → 新宿',
-   lead:'整天逛街日。中午前在雪具街補買，下午銀座、傍晚表參道，晚上新宿吃燒肉，再去唐吉軻德和藥妝店補貨，搭埼京線直接回赤羽。',
+ { id:'d30', date:'2026-12-30', tab:'12/30', dow:'週三', title:'神田午餐 → 銀座 → 表參道 → 新宿燒肉・補貨', short:'神田午餐 → 銀座 → 表參道 → 新宿',
+   lead:'不去雪具街和 mont-bell，10:25 才出門。中午在神田吃烏龍麵，下午銀座、傍晚表參道，晚上新宿吃燒肉和補貨，搭埼京線直接回赤羽。',
    plan:'a',
-   route:['akabane','montbell','ogawamachi','ginza','omotesando','yakiniku','akabane'],
+   route:['akabane','ginza','omotesando','yakiniku','akabane'],
    alerts:[
      {t:'燒肉店只有 14 席，要先訂位（19:15、2 位）。'},
      {t:'The Matcha Tokyo 18:50 關門，表參道這段不要拖太晚。'},
      {t:'約 23:10 回到飯店，還要把戰利品整理成第三個行李箱；隔天 08:40 退房。', info:true},
-     {t:'BicCamera 備案（12/29 沒逛到才用）：3COINS 後去新宿東口店 21:25–21:55，22:00 關門；唐吉軻德改去赤羽店，24 小時、在飯店旁。', info:true}
+     {t:'12/29 已經逛過 mont-bell，就選這個方案；還沒逛到，或想再去一次，選 B。', info:true}
    ],
    items:[
-    {type:'move', t:'09:25', end:'09:55', legs:[['JR 京濱東北線',C.keihin]], from:'赤羽', to:'御徒町', dur:'約 25 分',
-      tips:['直達不用轉車','快速運轉時段（約 10:30–15:30）平日不停御徒町，早上這班還是各站停車']},
-    {type:'stop', t:'10:00', mp:'montbell', title:'mont-bell 御徒町店', dur:'55m',
-      tags:[['10:00 開門','ok']], notes:['旁邊是阿美橫町，年末人潮多']},
-    {type:'move', t:'10:55', end:'11:15', legs:[['JR 山手線',C.yamanote],['步行 12 分',C.walk]], from:'御徒町', to:'神田小川町', dur:'約 20 分',
-      tips:['JR 搭一站到秋葉原，再步行約 12 分']},
-    {type:'stop', t:'11:15', mp:'ogawamachi', title:'神田小川町雪具街（補買）', dur:'1h40m',
-      tags:[['兩天合計約 4h10m','ok'],['多數店 11:30 開門','warn']],
-      notes:['先逛 ムラサキスポーツ（10:00 開門）','11:30 開門：F.JANCK、FUSO、Liberty；12:00 開門：select snowboard','買 12/29 還沒決定的東西；都買齊了就縮短或跳過','大件（板子、雪靴）之後要拎著逛銀座和表參道，可先考慮尺寸']},
-    {type:'move', t:'12:55', end:'13:05', legs:[['步行約 8 分',C.walk]], from:'神田小川町', to:'香川一福', dur:'約 10 分'},
-    {type:'stop', t:'13:05', mp:['ippuku'], title:'午餐：香川一福 神田店（讚岐烏龍麵）', dur:'40m',
+    {type:'move', t:'10:25', end:'10:55', legs:[['JR 京濱東北線',C.keihin],['步行約 5 分',C.walk]], from:'赤羽', to:'香川一福', dur:'約 30 分（含步行）',
+      tips:['直達神田站，不用轉車','比 B 方案晚 1 小時出門；想早點出門的話，上午可以再加一個點']},
+    {type:'stop', t:'11:00', mp:['ippuku'], title:'午餐：香川一福 神田店（讚岐烏龍麵）', dur:'40m',
       tags:[['只收現金','warn'],['11:00–20:00',''],['有英文菜單','ok']],
-      notes:['先在點餐機買食券，再交給店員等帶位；先準備千圓鈔',
+      notes:['11:00 開門就到，比較不用排隊','先在點餐機買食券，再交給店員等帶位；先準備千圓鈔',
              'カレーうどん（咖哩烏龍麵，招牌）、肉うどん（牛肉）、釜玉バターうどん（奶油生蛋拌麵）、とり天（炸雞天婦羅）',
-             '麵賣完會提早收；12/31 起年末休息',
-             '備案：辻田 味噌の章 小川町店（味噌拉麵，淡路町站旁），12/30 營業 11:00–15:00']},
-    {type:'move', t:'13:45', end:'14:05', legs:[['步行約 6 分',C.walk],['丸之內線',C.marunouchi]], from:'香川一福', to:'銀座', dur:'約 20 分（含步行）',
-      tips:['走回淡路町站搭丸之內線']},
-    {type:'stop', t:'14:05', mp:'tokichi', title:'中村藤吉本店 銀座店（買餅乾）', dur:'20m',
-      tags:[['10:30–20:30','']],
-      notes:['GINZA SIX 4F，直接去「銘茶売場」櫃台買，不用排咖啡廳的隊']},
-    {type:'stop', t:'14:25', mp:'lelabo', title:'Le Labo GINZA SIX 店', dur:'20m',
+             '備案：辻田 味噌の章 小川町店（味噌拉麵），12/30 營業 11:00–15:00']},
+    {type:'move', t:'11:40', end:'12:00', legs:[['步行約 5 分',C.walk],['銀座線',C.ginza]], from:'香川一福', to:'銀座', dur:'約 20 分（含步行）',
+      tips:['走到神田站搭銀座線，直達銀座不用轉車']},
+    {type:'stop', t:'12:00', mp:'tokichi', title:'中村藤吉本店 銀座店（買餅乾）', dur:'20m',
+      tags:[['10:30–20:30','']], notes:['GINZA SIX 4F，直接去「銘茶売場」櫃台買，不用排咖啡廳的隊']},
+    {type:'stop', t:'12:20', mp:'lelabo', title:'Le Labo GINZA SIX 店', dur:'30m',
       tags:[['10:30–20:30','']],
       notes:['同一棟樓的 1F，從側邊街道進去','排隊太長的話改去原宿店（神宮前 4-32-8，11:00–20:00），離 Onitsuka Tiger 步行約 3 分']},
-    {type:'stop', t:'14:50', mp:['gu','uniqlo'], title:'Uniqlo 銀座旗艦店 ＋ GU 銀座', dur:'1h',
-      notes:['就在 GINZA SIX 對面一帶，兩店步行約 3 分']},
-    {type:'stop', t:'16:00', mp:'globalwork', title:'GLOBAL WORK GINZA', dur:'25m',
-      tags:[['11:00–21:00','']],
-      notes:['マロニエゲート銀座 3，B1–2F','從 Uniqlo 步行約 8 分']},
-    {type:'move', t:'16:25', end:'16:45', legs:[['銀座線',C.ginza]], from:'銀座', to:'表參道', dur:'約 20 分（含步行）'},
-    {type:'stop', t:'16:45', mp:'shiro', title:'SHIRO 表參道本店', dur:'20m',
+    {type:'stop', t:'12:55', mp:['gu','uniqlo'], title:'Uniqlo 銀座旗艦店 ＋ GU 銀座', dur:'1h30m',
+      notes:['就在 GINZA SIX 對面一帶，兩店步行約 3 分','Uniqlo 有 12 層樓，先看樓層表再逛']},
+    {type:'stop', t:'14:35', mp:'globalwork', title:'GLOBAL WORK GINZA', dur:'35m',
+      tags:[['11:00–21:00','']], notes:['マロニエゲート銀座 3，B1–2F','從 Uniqlo 步行約 8 分']},
+    {type:'stop', t:'15:10', mp:'ginza', title:'銀座機動時間', dur:'35m',
+      tags:[['可自由安排','ok']],
+      notes:['想多逛的店、喝咖啡休息都可以','BicCamera 有樂町店走約 5 分，12/29 沒逛到可以排在這裡']},
+    {type:'move', t:'15:45', end:'16:05', legs:[['銀座線',C.ginza]], from:'銀座', to:'表參道', dur:'約 20 分（含步行）'},
+    {type:'stop', t:'16:05', mp:'shiro', title:'SHIRO 表參道本店', dur:'30m',
       tags:[['10:00–20:00','']], notes:['商店在 2F']},
-    {type:'stop', t:'17:15', mp:'onitsuka', title:'Onitsuka Tiger 表參道店', dur:'30m',
+    {type:'stop', t:'16:40', mp:'onitsuka', title:'Onitsuka Tiger 表參道店', dur:'45m',
       tags:[['11:00–20:00','']],
       notes:['東京最大的一間，款式和尺寸較齊','走幾步就有 THE ONITSUKA 和 NIPPON MADE（日本製）兩間，可以一起看']},
-    {type:'stop', t:'17:50', mp:['kiddy','matcha'], title:'Kiddy Land → The Matcha Tokyo', dur:'30m',
-      tags:[['Matcha 18:50 關門','warn'],['Kiddy Land 20:00 關門','']],
-      notes:['兩店步行約 2 分','想坐下來喝的話，先去 The Matcha Tokyo 再逛 Kiddy Land']},
-    {type:'stop', t:'18:25', mp:'headc', title:'ヘッドコンシェルジュ 神宮前店', dur:'20m',
-      tags:[['10:00–21:30','']],
-      notes:['只逛店、買美髮用品，不用預約']},
+    {type:'stop', t:'17:30', mp:['kiddy','matcha'], title:'Kiddy Land → The Matcha Tokyo', dur:'45m',
+      tags:[['Matcha 18:50 關門','warn'],['Kiddy Land 20:00 關門','']], notes:['兩店步行約 2 分']},
+    {type:'stop', t:'18:20', mp:'headc', title:'ヘッドコンシェルジュ 神宮前店', dur:'25m',
+      tags:[['10:00–21:30','']], notes:['只逛店、買美髮用品，不用預約']},
     {type:'move', t:'18:45', end:'19:10', legs:[['副都心線',C.fukutoshin],['步行約 10 分',C.walk]], from:'明治神宮前', to:'新宿三丁目', dur:'約 25 分',
       tips:['神宮前店到明治神宮前站 7 號出口步行約 3 分']},
     {type:'stop', t:'19:15', mp:'yakiniku', title:'炭火燒肉 一丁目', dur:'1h30m',
@@ -391,9 +381,9 @@ const DAYS = [
       notes:['到站時天已經黑了，可能下雪，手套和防滑鞋先拿出來','交通：JR 上越線到越後中里（班次少）或計程車，先問住宿有沒有接送','確認最晚 check-in 時間']}
    ]}
 ];
-/* 12/30 plan B: no ski street */
+/* 12/30 plan B: mont-bell in the morning */
 const D30B = { plan:'b', title:'mont-bell → 銀座 → 表參道 → 新宿燒肉・補貨', short:'御徒町 → 神田午餐 → 銀座 → 表參道 → 新宿',
-   lead:'不去雪具街，多出來的時間分給 mont-bell、銀座和表參道。午餐、燒肉和晚上補貨與 A 方案相同。',
+   lead:'早上先逛 mont-bell，再去神田吃午餐，下午銀座、傍晚表參道。15:45 之後與 A 方案相同。',
    route:['akabane','montbell','ginza','omotesando','yakiniku','akabane'],
    alerts:[
      {t:'燒肉店只有 14 席，要先訂位（19:15、2 位）。'},
@@ -404,7 +394,7 @@ const D30B = { plan:'b', title:'mont-bell → 銀座 → 表參道 → 新宿燒
    items:[
     {type:'move', t:'09:25', end:'09:55', legs:[['JR 京濱東北線',C.keihin]], from:'赤羽', to:'御徒町', dur:'約 25 分', tips:['直達不用轉車']},
     {type:'stop', t:'10:00', mp:'montbell', title:'mont-bell 御徒町店', dur:'1h10m',
-      tags:[['10:00 開門','ok'],['比 A 多 15 分','']], notes:['旁邊是阿美橫町，買完可以順便走一小段，年末人潮多']},
+      tags:[['10:00 開門','ok']], notes:['旁邊是阿美橫町，買完可以順便走一小段，年末人潮多']},
     {type:'move', t:'11:10', end:'11:35', legs:[['JR 山手線',C.yamanote],['步行約 5 分',C.walk]], from:'御徒町', to:'香川一福', dur:'約 25 分（含步行）',
       tips:['JR 搭 2 站到神田，再步行約 5 分']},
     {type:'stop', t:'11:35', mp:['ippuku'], title:'午餐：香川一福 神田店（讚岐烏龍麵）', dur:'40m',
@@ -417,20 +407,20 @@ const D30B = { plan:'b', title:'mont-bell → 銀座 → 表參道 → 新宿燒
     {type:'stop', t:'12:35', mp:'tokichi', title:'中村藤吉本店 銀座店（買餅乾）', dur:'20m',
       tags:[['10:30–20:30','']], notes:['GINZA SIX 4F，直接去「銘茶売場」櫃台買，不用排咖啡廳的隊']},
     {type:'stop', t:'12:55', mp:'lelabo', title:'Le Labo GINZA SIX 店', dur:'30m',
-      tags:[['10:30–20:30',''],['比 A 多 10 分','']],
+      tags:[['10:30–20:30','']],
       notes:['同一棟樓的 1F，從側邊街道進去','排隊太長的話改去原宿店（神宮前 4-32-8，11:00–20:00），離 Onitsuka Tiger 步行約 3 分']},
     {type:'stop', t:'13:30', mp:['gu','uniqlo'], title:'Uniqlo 銀座旗艦店 ＋ GU 銀座', dur:'1h30m',
-      tags:[['比 A 多 30 分','']], notes:['就在 GINZA SIX 對面一帶，兩店步行約 3 分','Uniqlo 有 12 層樓，先看樓層表再逛']},
+      notes:['就在 GINZA SIX 對面一帶，兩店步行約 3 分','Uniqlo 有 12 層樓，先看樓層表再逛']},
     {type:'stop', t:'15:10', mp:'globalwork', title:'GLOBAL WORK GINZA', dur:'35m',
-      tags:[['11:00–21:00',''],['比 A 多 10 分','']], notes:['マロニエゲート銀座 3，B1–2F','從 Uniqlo 步行約 8 分']},
+      tags:[['11:00–21:00','']], notes:['マロニエゲート銀座 3，B1–2F','從 Uniqlo 步行約 8 分']},
     {type:'move', t:'15:45', end:'16:05', legs:[['銀座線',C.ginza]], from:'銀座', to:'表參道', dur:'約 20 分（含步行）'},
     {type:'stop', t:'16:05', mp:'shiro', title:'SHIRO 表參道本店', dur:'30m',
-      tags:[['10:00–20:00',''],['比 A 多 10 分','']], notes:['商店在 2F']},
+      tags:[['10:00–20:00','']], notes:['商店在 2F']},
     {type:'stop', t:'16:40', mp:'onitsuka', title:'Onitsuka Tiger 表參道店', dur:'45m',
-      tags:[['11:00–20:00',''],['比 A 多 15 分','']],
+      tags:[['11:00–20:00','']],
       notes:['東京最大的一間，款式和尺寸較齊','走幾步就有 THE ONITSUKA 和 NIPPON MADE（日本製）兩間，可以一起看']},
     {type:'stop', t:'17:30', mp:['kiddy','matcha'], title:'Kiddy Land → The Matcha Tokyo', dur:'45m',
-      tags:[['Matcha 18:50 關門','warn'],['Kiddy Land 20:00 關門',''],['比 A 多 15 分','']], notes:['兩店步行約 2 分']},
+      tags:[['Matcha 18:50 關門','warn'],['Kiddy Land 20:00 關門','']], notes:['兩店步行約 2 分']},
     {type:'stop', t:'18:20', mp:'headc', title:'ヘッドコンシェルジュ 神宮前店', dur:'25m',
       tags:[['10:00–21:30','']], notes:['只逛店、買美髮用品，不用預約']},
     {type:'move', t:'18:45', end:'19:10', legs:[['副都心線',C.fukutoshin],['步行約 10 分',C.walk]], from:'明治神宮前', to:'新宿三丁目', dur:'約 25 分',
@@ -451,6 +441,38 @@ const D30B = { plan:'b', title:'mont-bell → 銀座 → 表參道 → 新宿燒
    ]};
 const d30 = DAYS.find(d=>d.id==='d30');
 const D30A = Object.assign({}, d30);
+/* 12/29 plan B: same until dinner, then mont-bell before Akihabara */
+const d29 = DAYS.find(d=>d.id==='d29');
+const D29A = Object.assign({}, d29);
+const SHARED29 = d29.items.findIndex(i=>i.t==='18:40') + 1;
+const D29B = Object.assign({}, D29A, { plan:'b', title:'成田 → 赤羽 check-in → 雪具街 → mont-bell → 秋葉原', short:'成田 → 赤羽 → 神田小川町 → 御徒町 → 秋葉原',
+   lead:'晚餐前與 A 方案相同。吃完先去御徒町的 mont-bell，再回秋葉原逛無印、BicCamera 和藥妝店。',
+   route:['narita','nippori','akabane','ogawamachi','montbell','akabane'],
+   alerts:[...D29A.alerts,
+     {t:'mont-bell 21:00 關門。如果飛機或電車延誤，19:30 還沒吃完晚餐，就改走 A 方案，隔天選 B 方案再去。'}],
+   items:[...D29A.items.slice(0, SHARED29),
+    {type:'move', t:'19:30', end:'19:50', legs:[['千代田線',C.chiyoda],['步行約 8 分',C.walk]], from:'新御茶之水', to:'mont-bell 御徒町店', dur:'約 20 分（含步行）',
+      tips:['新御茶ノ水站的入口就在雪具街旁（B4–B7 出口一帶）','搭「北千住・綾瀬」方面，1 站到湯島，不用轉車','從湯島站往御徒町方向步行約 6–8 分','提著大件雪具可以改搭計程車，約 10 分']},
+    {type:'stop', t:'19:50', mp:'montbell', title:'mont-bell 御徒町店', dur:'45m',
+      tags:[['10:00–21:00','ok'],['20:35 離開','']],
+      notes:['看到要的款式和尺寸，當場就買','貨很少：隔天選 A 方案，不用專程再來','貨很多但逛不完：隔天選 B 方案，10:00 開門再來']},
+    {type:'move', t:'20:35', end:'20:50', legs:[['步行約 2 分',C.walk],['JR 山手線／京濱東北線',C.yamanote]], from:'御徒町', to:'秋葉原', dur:'約 15 分（含步行）',
+      tips:['JR 搭 1 站，往東京・品川方向']},
+    {type:'stop', t:'20:50', mp:['muji'], title:'無印良品 アキバ・トリム店', dur:'25m',
+      tags:[['11:00–22:00','ok']],
+      notes:['秋葉原站旁アキバ・トリム大樓 3F，4F 是 GU','12/30 起縮短營業（到 20:00），所以排在今天']},
+    {type:'stop', t:'21:20', mp:['bicakiba'], title:'BicCamera AKIBA', dur:'30m',
+      tags:[['22:00 關門','warn']],
+      notes:['也賣藥妝和酒，買齊了就可以跳過松本清','電器看電壓：標示 100–240V 才能直接帶回台灣用','今天來不及的話，12/30 有備案','Uniqlo 改到 12/30 銀座再逛']},
+    {type:'stop', t:'21:55', mp:['akibadrug'], title:'藥妝店：松本清 秋葉原店', dur:'25m',
+      tags:[['09:00–23:00','ok']],
+      notes:['BicCamera 步行約 3 分','退稅要出示護照正本，先付含稅價，離境時在機場辦退稅']},
+    D29A.items[D29A.items.length-1]
+   ]});
+const PLANS = {
+  d29:{ day:d29, a:D29A, b:D29B, la:'雪具街 → 秋葉原', lb:'雪具街 → mont-bell → 秋葉原', shared:SHARED29 },
+  d30:{ day:d30, a:D30A, b:D30B, la:'不去 mont-bell，晚點出門', lb:'早上逛 mont-bell', shared:0 }
+};
 
 /* Coordinates: shops and lodging from the user's Google Maps list; stations from public data. */
 const PTS = {
@@ -528,7 +550,7 @@ const PLACES = [
   {area:'銀座', name:'BicCamera 有樂町店（備案）', addr:'東京都千代田區有樂町 1-11-1', info:'12/30 前 10:00–22:00', tel:'03-5221-1111', q:'ビックカメラ 有楽町店'},
   {area:'新宿', name:'BicCamera 新宿東口店（備案）', addr:'東京都新宿區新宿 3-29-1', info:'12/30 前 10:00–22:00', tel:'03-3226-1111', q:'ビックカメラ 新宿東口店'},
   {area:'秋葉原', name:'松本清 秋葉原店', addr:'東京都千代田區外神田 1-4-13', info:'09:00–23:00', tel:'03-5209-1061', q:'マツモトキヨシ 秋葉原 外神田1-4-13'},
-  {area:'御徒町', name:'mont-bell 御徒町店', addr:'', info:'10:00 開門', q:'モンベル 御徒町店'},
+  {area:'御徒町', name:'mont-bell 御徒町店', addr:'東京都台東區上野 3-22-6 コムテラス御徒町', info:'10:00–21:00', tel:'03-5817-7891', q:'モンベル 御徒町店'},
   {area:'銀座', name:'GINZA SIX（中村藤吉 4F・Le Labo 1F）', addr:'東京都中央區銀座 6-10-1', info:'10:30–20:30', q:'GINZA SIX'},
   {area:'銀座', name:'GLOBAL WORK GINZA', addr:'東京都中央區銀座 2-3-12 マロニエゲート銀座 3', info:'11:00–21:00', tel:'03-5579-9006', q:'GLOBAL WORK GINZA'},
   {area:'秋葉原', name:'無印良品 アキバ・トリム店', addr:'東京都千代田區神田佐久間町 1-6-5 アキバ・トリム 3F', info:'12/29 11:00–22:00（12/30 到 20:00）', tel:'03-5295-7371', q:'無印良品 アキバ・トリム'},
@@ -549,7 +571,7 @@ const LUGGAGE = [
 
 /* visits per map point, derived from the day lists */
 let VISITS = {};
-const rowKey = (d,i) => `${d.id}:${d.plan==='b'?'b':''}${i}`;
+const rowKey = (d,i) => `${d.id}:${d.plan==='b' && i>=PLANS[d.id].shared ?'b':''}${i}`;
 function buildVisits(){
   VISITS = {};
   DAYS.forEach(d => d.items.forEach((it,i) => {
@@ -557,7 +579,7 @@ function buildVisits(){
     [].concat(it.mp).forEach(mp => (VISITS[mp] = VISITS[mp] || []).push({day:d.id, tab:d.tab, t:it.t, title:it.title, key:rowKey(d,i)}));
   }));
 }
-function setPlan(p){ Object.assign(d30, p==='b' ? D30B : D30A); buildVisits(); }
+function setPlan(p, id='d30'){ const P = PLANS[id]; Object.assign(P.day, p==='b' ? P.b : P.a); buildVisits(); }
 const visitsFor = id => VISITS[id] || VISITS[PTS[id].g] ||
   (PTS[id].kind==='grp' ? Object.values(Object.fromEntries(Object.keys(PTS).filter(k=>PTS[k].g===id).flatMap(k=>VISITS[k]||[]).map(v=>[v.key,v]))).sort((a,b)=>(a.day+a.t).localeCompare(b.day+b.t)) : []);
 const daysFor = id => {
@@ -570,7 +592,7 @@ const store = {
   get(k,d){try{const v=localStorage.getItem('tk26:'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem('tk26:'+k,JSON.stringify(v))}catch(e){}}
 };
-setPlan(store.get('plan30','a'));
+Object.keys(PLANS).forEach(id => setPlan(store.get('plan'+id.slice(1),'a'), id));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const todayTokyo = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo'}).format(new Date());
@@ -617,7 +639,7 @@ function dayHTML(d){
   }).join('');
   return `<div class="dayhead"><button class="backmap" data-tab="map">← 回到地圖</button><div class="eyebrow">${esc(d.tab)} ${esc(d.dow)}</div><h2>${esc(d.title)}</h2><p>${esc(d.lead)}</p>
     <div class="progress"><span id="prog-txt"></span><div class="bar"><i id="prog-bar"></i></div></div></div>
-    ${d.plan?`<div class="plans" role="group" aria-label="選擇方案"><button data-plan="a" aria-pressed="${d.plan==='a'}"><b>A 方案</b><span>去雪具街補買</span></button><button data-plan="b" aria-pressed="${d.plan==='b'}"><b>B 方案</b><span>不去雪具街，逛久一點</span></button></div>`:''}
+    ${d.plan?`<div class="plans" role="group" aria-label="選擇方案"><button data-plan="a" data-day="${d.id}" aria-pressed="${d.plan==='a'}"><b>A 方案</b><span>${esc(PLANS[d.id].la)}</span></button><button data-plan="b" data-day="${d.id}" aria-pressed="${d.plan==='b'}"><b>B 方案</b><span>${esc(PLANS[d.id].lb)}</span></button></div>`:''}
     <div class="alerts">${d.alerts.map(a=>`<div class="alert${a.info?' info':''}">${esc(a.t)}</div>`).join('')}</div>
     <ol class="tl">${rows}</ol>`;
 }
@@ -869,7 +891,7 @@ document.addEventListener('click', e=>{
   const tab = e.target.closest('[data-tab]');
   if(tab){ go(tab.dataset.tab); return; }
   const pl = e.target.closest('[data-plan]');
-  if(pl){ store.set('plan30', pl.dataset.plan); setPlan(pl.dataset.plan); render('d30'); return; }
+  if(pl){ const id = pl.dataset.day; store.set('plan'+id.slice(1), pl.dataset.plan); setPlan(pl.dataset.plan, id); render(id); return; }
   const cp = e.target.closest('[data-copy]');
   if(cp){
     const done = ()=>{ cp.textContent='已複製'; setTimeout(()=>cp.textContent='複製',1500); };

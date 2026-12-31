@@ -293,7 +293,7 @@ const DAYS = [
    alerts:[
      {t:'燒肉店只有 14 席，要先訂位（19:15、2 位）。'},
      {t:'The Matcha Tokyo 18:50 關門，表參道這段不要拖太晚。'},
-     {t:'約 23:10 回到飯店，還要把戰利品整理成第三個行李箱；隔天 08:40 退房。', info:true},
+     {t:'約 23:10 回到飯店，還要把戰利品整理成第三個行李箱。', info:true},
      {t:'12/29 已經逛過 mont-bell，就選這個方案；還沒逛到，或想再去一次，選 B。', info:true},
      {t:'BicCamera 備案（12/29 沒逛到才用）：3COINS 後去新宿東口店 21:25–21:55，22:00 關門；唐吉軻德改去赤羽店，24 小時、在飯店旁。', info:true}
    ],
@@ -349,35 +349,34 @@ const DAYS = [
       notes:['唐吉軻德步行約 2 分，在往 JR 新宿站的路上','備案：松本清 新宿歌舞伎町店（歌舞伎町 1-17-10），也是 24 小時']},
     {type:'move', t:'22:45', end:'23:10', legs:[['JR 埼京線',C.saikyo]], from:'新宿', to:'赤羽', dur:'約 15 分'}
    ]},
- { id:'d31', date:'2026-12-31', tab:'12/31', dow:'週四', title:'台場 → 上越新幹線往越後湯澤', short:'赤羽 → 台場 → 大宮 → 越後湯澤',
-   lead:'早上寄放三件行李，輕裝去台場，13:30 回赤羽取兩件，再從大宮搭 16:21 的新幹線。',
-   route:['akabane','divercity','akabane','omiya','yuzawa','mori'],
+ { id:'d31', date:'2026-12-31', tab:'12/31', dow:'週四', title:'表參道抹茶 → 澀谷 PARCO → 上越新幹線往越後湯澤', short:'赤羽 → 表參道 → 澀谷 → 大宮 → 越後湯澤',
+   lead:'11:30 出發，大行李放赤羽。先喝抹茶，走貓街到澀谷 PARCO，14:20 回赤羽取行李，再從大宮搭 16:21 的新幹線。',
+   route:['akabane','omotesando','parco','akabane','omiya','yuzawa','mori'],
    alerts:[
      {t:'新幹線 とき 87 號，16:21 大宮發車，指定席。錯過很難補到位子。'},
-     {t:'13:30 離開台場，最晚 14:00：附近的 Comiket 16:00 散場，之後車站會很擠。'},
+     {t:'14:20 離開 PARCO，最晚 14:30。'},
      {t:'除夕多數店家提早關門，晚餐先在大宮站買好。', info:true}
    ],
    items:[
-    {type:'stop', t:'08:40', mp:'akabane', title:'退房，A 交給飯店保管', dur:'10m',
-      tags:[['免費保管到 1/3','ok']],
-      notes:['告訴櫃台 1/3 還有一筆訂房','手機留著飯店回信截圖備用']},
-    {type:'stop', t:'09:00', mp:'akabane', title:'寄放 B、C', dur:'10m',
-      tags:[['方式待定','warn']],
-      notes:['方案一：ecbo cloak「ビッグエコー赤羽駅前本店」（東口步行 0 分，09:00 開門），2 件約 1,600 日圓，可預約','方案二：赤羽站大型置物櫃 700 日圓，東口 6 格（只收現金）、西口 5 格、北剪票口內 2 格','不要帶大行李去台場：早上和去 Comiket 的人同方向，車上很擠']},
-    {type:'move', t:'09:20', end:'10:15', legs:[['埼京線直通',C.saikyo],['臨海線',C.rinkai]], from:'赤羽', to:'東京電訊站', dur:'約 55 分（含步行）',
-      tips:['搭「新木場」方面的直通車不用轉車；不是直通的班次，在大崎換臨海線','臨海線當天有加開早上和白天的班次','在「東京電訊站（東京テレポート）」下車，不要跟著人潮坐到國際展示場']},
-    {type:'stop', t:'10:15', mp:'divercity', title:'DiverCity Tokyo Plaza：哆啦A夢未來百貨', dur:'2h',
-      tags:[['商店 10:00–19:00','ok']],
-      notes:['哆啦A夢未來百貨在 2F，12/1 剛改裝重開；除夕營業時間沒有單獨公告，前一天再確認','2F 戶外廣場有實物大鋼彈立像']},
-    {type:'stop', t:'12:15', mp:'divercity', title:'DiverCity 午餐', dur:'1h15m',
-      tags:[['美食街 10:00–20:00',''],['餐廳 11:00–20:00','']],
-      notes:['吃完還有時間就繼續逛，13:30 準時走']},
-    {type:'move', t:'13:30', end:'14:25', legs:[['臨海線',C.rinkai],['埼京線直通',C.saikyo]], from:'東京電訊站', to:'赤羽', dur:'約 55 分（含步行）',
-      tips:['部分班次需在大崎轉車']},
-    {type:'stop', t:'14:25', mp:'akabane', title:'取回 B、C', dur:'40m',
-      tags:[['留有緩衝','ok']], notes:['拿完行李有空可以在車站買東西，15:05 前上車']},
-    {type:'move', t:'15:05', end:'15:20', legs:[['JR 埼京線／宇都宮線',C.saikyo]], from:'赤羽', to:'大宮', dur:'約 15 分'},
-    {type:'stop', t:'15:20', mp:'omiya', title:'大宮站：買晚餐、等車', dur:'1h',
+    {type:'stop', t:'11:30', mp:'akabane', title:'寄放行李，出發', dur:'15m',
+      tags:[['A 免費保管到 1/3','ok']],
+      notes:['先問櫃台 B、C 能不能也放到 15:00：「この2つも今日の15時ごろまで預かってもらえますか？」','不行的話，用赤羽站大型置物櫃 700 日圓：東口、西口剪票口外各約 5–6 格，東口只收現金']},
+    {type:'move', t:'11:45', end:'12:25', legs:[['埼京線／湘南新宿線',C.saikyo],['JR 山手線',C.yamanote],['步行約 8 分',C.walk]], from:'赤羽', to:'The Matcha Tokyo 表參道', dur:'約 40 分（含步行）',
+      tips:['在新宿轉山手線，2 站到原宿']},
+    {type:'stop', t:'12:25', mp:'matcha', title:'The Matcha Tokyo 表參道', dur:'25m',
+      tags:[['平常 11:00–18:50',''],['除夕時間未確認','warn']],
+      notes:['沒開或排太長，改去同品牌的 MIYASHITA PARK South 2F，在往 PARCO 的路上']},
+    {type:'move', t:'12:50', end:'13:05', legs:[['步行約 15 分',C.walk]], from:'表參道', to:'澀谷 PARCO', dur:'約 15 分',
+      tips:['沿貓街往澀谷方向走']},
+    {type:'stop', t:'13:05', mp:'parco', title:'澀谷 PARCO（含午餐）', dur:'1h15m',
+      tags:[['11:00–18:00','ok'],['14:20 離開','warn']],
+      notes:['6F 有 Nintendo TOKYO、寶可夢中心，當天 10:00 開','7F 餐廳 11:00 起，B1 也有餐廳；先吃飯再逛比較好抓時間']},
+    {type:'move', t:'14:20', end:'15:00', legs:[['步行約 10 分',C.walk],['埼京線／湘南新宿線',C.saikyo]], from:'澀谷 PARCO', to:'赤羽', dur:'約 40 分（含步行）',
+      tips:['澀谷直達赤羽，不用轉車']},
+    {type:'stop', t:'15:00', mp:'akabane', title:'取回 B、C', dur:'20m',
+      tags:[['15:25 前上車','warn']]},
+    {type:'move', t:'15:25', end:'15:45', legs:[['JR 埼京線／宇都宮線／高崎線',C.saikyo]], from:'赤羽', to:'大宮', dur:'約 20 分'},
+    {type:'stop', t:'15:45', mp:'omiya', title:'大宮站：買晚餐、等車', dur:'35m',
       notes:['買車站便當和除夕晚餐','16:05 前進新幹線閘門，找好月台','大行李放車廂最後一排後面或車廂間的行李區，先到先放']},
     {type:'move', t:'16:21', end:'17:15', mp:'omiya', title:'上越新幹線往越後湯澤', legs:[['上越新幹線 とき 87 號',C.joetsu]], from:'大宮', to:'越後湯澤', dur:'54 分',
       tips:['新幹線 e 票：每人刷自己綁定的那張 Suica 進出新幹線閘門，不用取紙本票','兩張 Suica 都已綁定；換過卡或手機要重新綁定','車廂和座位看 JR 的確認信，先截圖存手機']},
@@ -393,7 +392,7 @@ const D30B = { plan:'b', title:'mont-bell → 銀座 → 表參道 → 新宿燒
    alerts:[
      {t:'燒肉店只有 14 席，要先訂位（19:15、2 位）。'},
      {t:'The Matcha Tokyo 18:50 關門，表參道這段不要拖太晚。'},
-     {t:'約 23:10 回到飯店，還要把戰利品整理成第三個行李箱；隔天 08:40 退房。', info:true},
+     {t:'約 23:10 回到飯店，還要把戰利品整理成第三個行李箱。', info:true},
      {t:'BicCamera 備案（12/29 沒逛到才用）：3COINS 後去新宿東口店 21:25–21:55，22:00 關門；唐吉軻德改去赤羽店，24 小時、在飯店旁。', info:true}
    ],
    items:[
@@ -489,7 +488,7 @@ const PLANS = {
 /* Coordinates: shops and lodging from the user's Google Maps list; stations from public data. */
 const PTS = {
   narita:{name:'成田機場 第 2 航廈', ll:[35.7733,140.3875], kind:'main', far:true, gq:'空港第2ビル駅'},
-  divercity:{name:'台場 DiverCity', ll:[35.625746,139.776427], kind:'main', gq:'ダイバーシティ東京 プラザ'},
+  parco:{name:'澀谷 PARCO', ll:[35.662048,139.698777], kind:'main', gq:'渋谷PARCO'},
   akabane:{name:'赤羽・AKABANEHOLIC', ll:[35.778087,139.722215], kind:'main', gq:'AKABANEHOLIC HOTEL'},
   montbell:{name:'mont-bell 御徒町', ll:[35.706471,139.773788], kind:'main', gq:'モンベル 御徒町店'},
   yakiniku:{name:'新宿 炭火燒肉 一丁目', ll:[35.694884,139.700576], kind:'main', gq:'炭火焼肉 一丁目 新宿'},
@@ -531,26 +530,25 @@ const PTS = {
   kiddy:{name:'Kiddy Land', ll:[35.667733,139.706547], kind:'shop', g:'omotesando', gq:'キデイランド 原宿店'},
   nippori:{name:'日暮里', ll:[35.7281,139.7710], kind:'node', gq:'日暮里駅'}
 };
-const CITY = ['akabane','divercity','ogawamachi','montbell','ginza','omotesando','yakiniku','nippori'];
+const CITY = ['akabane','parco','ogawamachi','montbell','ginza','omotesando','yakiniku','nippori'];
 const ALL = Object.keys(PTS).filter(k=>!PTS[k].nofit);
 
 const TODOS = [
   {id:'hotel', when:'已完成', what:'飯店保管 A（12/31 → 1/3）', sub:'飯店已回信同意，免費', done:true},
   {id:'yakiniku', when:'這幾天', hot:true, what:'燒肉訂位：12/30 19:15、2 位', sub:'炭火燒肉 一丁目，050-5487-1771'},
-  {id:'bc', when:'12/31 前', what:'決定 B、C 用 ecbo 或車站置物櫃', sub:'用 ecbo 的話：ビッグエコー赤羽駅前本店，12/31 09:00 → 15:00，行李箱 2 件'},
+  {id:'bc', when:'12/31 前', what:'B、C 寄放：先問飯店，不行再用車站置物櫃', sub:'12/31 11:30 → 15:00，行李箱 2 件'},
   {id:'mori', when:'出發前', what:'確認越後湯澤站 → Mori．森 Nakazato', sub:'交通方式、最晚 check-in、除夕晚餐'},
   {id:'skyliner', when:'已完成', what:'Skyliner e-ticket（2 人、單程）購買並登錄臉部', sub:'兌換號碼／QR Code 截圖存好，刷臉失敗時拿到櫃台換票；刷臉前先拿下帽子、口罩、墨鏡', done:true},
   {id:'jrereg', when:'已完成', what:'註冊 JR-EAST Train Reservation 會員', done:true},
   {id:'shin1', when:'已完成', what:'訂新幹線：12/31 大宮 → 越後湯澤（2 人）', sub:'とき 87 號，16:21 → 17:15，指定席', done:true},
   {id:'shin2', when:'已完成', what:'訂新幹線：1/3 越後湯澤 → 大宮（3 人）', sub:'たにがわ 88 號，17:33 → 18:25，指定席', done:true},
-  {id:'suica', when:'已完成', what:'新幹線綁定 Suica：12/31、1/3 兩筆', sub:'每人刷自己綁定的那張進出閘門，不用取紙本票', done:true},
-  {id:'dora', when:'12/30 晚', what:'確認哆啦A夢未來百貨 12/31 營業時間', sub:'DiverCity 商店當天 10:00–19:00，店家可能不同'}
+  {id:'suica', when:'已完成', what:'新幹線綁定 Suica：12/31、1/3 兩筆', sub:'每人刷自己綁定的那張進出閘門，不用取紙本票', done:true}
 ];
 
 const PLACES = [
   {area:'赤羽', name:'AKABANEHOLIC HOTEL', addr:'東京都北區赤羽 1-4-4', info:'Check-in 15:00／Check-out 11:00', tel:'03-6903-8406', q:'AKABANEHOLIC HOTEL'},
   {area:'赤羽', name:'ビッグエコー赤羽駅前本店（ecbo）', addr:'東京都北區赤羽 1-8-4 赤羽商事ビル', info:'09:00–隔天 04:30', tel:'03-5249-3600', q:'ビッグエコー赤羽駅前本店'},
-  {area:'台場', name:'DiverCity Tokyo Plaza', addr:'東京都江東區青海 1-1-10', info:'12/31 商店 10:00–19:00、美食街 10:00–20:00・哆啦A夢未來百貨在 2F', q:'ダイバーシティ東京 プラザ'},
+  {area:'澀谷', name:'澀谷 PARCO', addr:'東京都澀谷區宇田川町 15-1', info:'12/31 11:00–18:00（6F 10:00 起）', tel:'03-3464-5111', q:'渋谷PARCO'},
   {area:'神田小川町', name:'ムラサキスポーツ 神田小川町店', addr:'東京都千代田區神田小川町 2-4-8', info:'10:00–20:00', q:'ムラサキスポーツ 神田小川町店'},
   {area:'神田小川町', name:'Liberty', addr:'東京都千代田區神田小川町 2-6-1', info:'平日 11:30–19:30', q:'Liberty 神田小川町 2-6-1'},
   {area:'神田小川町', name:'select snowboard', addr:'東京都千代田區神田小川町 3-2-14 ユースクエアビル 1F', info:'12:00–20:00', q:'select snowboard 神田小川町'},
@@ -581,9 +579,9 @@ const PLACES = [
 ];
 
 const LUGGAGE = [
-  ['A','戰利品等，放到 1/3','AKABANEHOLIC 櫃台','12/31 08:40 → 1/3 晚上','免費'],
-  ['B','帶去湯澤','ecbo 或赤羽站置物櫃（待定）','12/31 09:00 → 14:25','ecbo 800／置物櫃 700 日圓'],
-  ['C','帶去湯澤','同 B','12/31 09:00 → 14:25','ecbo 800／置物櫃 700 日圓']
+  ['A','戰利品等，放到 1/3','AKABANEHOLIC 櫃台','12/31 11:30 → 1/3 晚上','免費'],
+  ['B','帶去湯澤','先問飯店，或赤羽站置物櫃','12/31 11:30 → 15:00','置物櫃 700 日圓'],
+  ['C','帶去湯澤','同 B','12/31 11:30 → 15:00','置物櫃 700 日圓']
 ];
 
 /* visits per map point, derived from the day lists */
